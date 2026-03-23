@@ -2,7 +2,7 @@
 require "includes/connect.php";
 
 // Get all users and show their pfps (no way to do this without)
-$sql = "SELECT * FROM lab_5.users11 ORDER BY created_at ASC";
+$sql = "SELECT * FROM users11 ORDER BY created_at ASC";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $users = $stmt->fetchAll();
