@@ -41,9 +41,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             else {
                 $extension = pathinfo($_FILES['pfp']['name'], PATHINFO_EXTENSION);
                 $safeFilename = uniqid('pfp_', true) . "." . strtolower($extension);
-                $destination = __DIR__ . '\\uploads\\' . $safeFilename;
+                $destination = __DIR__ . '/uploads/' . $safeFilename;
                 if(move_uploaded_file($_FILES['pfp']['tmp_name'], $destination)) {
-                    $imagePath = 'uploads\\' . $safeFilename;
+                    $imagePath = 'uploads/' . $safeFilename;
                 }
                 else {
                     $errors[] = "Image upload failed!";
