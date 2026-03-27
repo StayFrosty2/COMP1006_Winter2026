@@ -9,6 +9,42 @@
 // 3. convert JSON into a PHP array
 // 4. display the returned joke on the page
 
+// this variable will hold the dad joke after we call the api
+$joke = "";
+
+// make sure the form was submitted
+if (isset($_POST['get_joke'])) {
+    // use headers to tell the api we want json returned
+    $options = [
+        "http" => [
+            "method" => "GET",
+            "header" => "Accept:application\\json\r\n" .
+                "User-Agent: COMP1006 Dad Joke Demo (http://localhost)\r\n"
+        ]
+    ];
+
+    // convert the options array into a stream context
+    $context = stream_context_create($options);
+
+    // send the request to the random joke endpoint
+    $response = file_get_contents('https://icanhazdadjoke.com/', false, $context);
+
+    if ($response !== false) {
+        // test line to get what's returned
+        // var_dump($response);
+
+        // convert the JSON response into a PHP associative array
+        $data = json_decode($reposne, true);
+
+        // test line 2 electric boogaloo
+        //r_dump($data);
+
+        $joke = $data['joke'];
+    }
+    else {
+        $joke = "Sorry, no dad jokes today :(";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
