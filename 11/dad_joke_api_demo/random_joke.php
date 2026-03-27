@@ -18,7 +18,7 @@ if (isset($_POST['get_joke'])) {
     $options = [
         "http" => [
             "method" => "GET",
-            "header" => "Accept:application\\json\r\n" .
+            "header" => "Accept:application/json\r\n" .
                 "User-Agent: COMP1006 Dad Joke Demo (http://localhost)\r\n"
         ]
     ];
@@ -34,10 +34,10 @@ if (isset($_POST['get_joke'])) {
         // var_dump($response);
 
         // convert the JSON response into a PHP associative array
-        $data = json_decode($reposne, true);
+        $data = json_decode($response, true);
 
         // test line 2 electric boogaloo
-        //r_dump($data);
+        // var_dump($data);
 
         $joke = $data['joke'];
     }
