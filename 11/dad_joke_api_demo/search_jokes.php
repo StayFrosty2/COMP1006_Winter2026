@@ -9,6 +9,58 @@
 // 3. decode JSON results returned by the API
 // 4. loop through multiple jokes and display them
 
+// intialize search term variable to hold user's search term
+$searchTerm = "";
+
+// intialize jokes array to store jokes
+$jokes = [];
+
+// create a message variable to hold error/success messages
+$message = "";
+
+if(isset($_POST['search_jokes'])) {
+    // grab the search term entered
+    $searchTerm = trim($_POST['search_term']);
+
+    // validation
+    if($searchTerm !== "" || $searchTerm !== null) {
+        // build the url with the search term appended
+        $url = "https://icanhazdadjoke.com/search?term=" . urlencode($searchTerm);
+
+        // use headers to tell the api that we want json
+        $options = [
+            "http" => [
+                "method" => "GET",
+                "header" => "Accept:application/json\r\n" .
+                    "User-Agent: COMP1006 Dad Joke Demo (http://localhost)\r\n"
+            ]
+        ];
+
+        // convert the options array into a stream context
+        $context = stream_context_create($options);
+
+        // send the request to the random joke endpoint
+        $response = file_get_contents($url, false, $context);
+
+        // check if we get a response
+        if($response !== false) {
+            $data = json_decode($response, true);
+            // var dump testing
+            // var_dump($data);
+            $jokes = $data['results'];
+            if(count($jokes) == 0) {
+                $message = "Sorry, no jokes about that";
+            }
+        }
+        else {
+            $message = "Sorry, something is wrong with the dad jokes api.";
+        }
+    }
+    else {
+        $message = "Please enter a search term";
+    }
+}
+
 ?>
  <!--
         This form sends the user's search word back to this same page.
